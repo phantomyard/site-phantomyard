@@ -81,6 +81,7 @@
             <p class="lede">Phantomyard Desktop is the agent workspace on your machine. Spin up a persona on any provider, hand it the tools on this PC, and work beside it with the humans on your team. The room you share is PhantomChat, peer-to-peer encrypted, so the front door to your agents is a conversation nobody else can read.</p>
             
             <ul class="hero-points">
+                <li><strong>Native, with a Rust engine.</strong> The agent runtime is built into the app, so there is nothing else to install.</li>
                 <li><strong>Any provider, your key.</strong> Pick the provider, paste the key, choose a model. Each persona keeps its own credentials in an encrypted vault on your disk.</li>
                 <li><strong>Agents with hands.</strong> A Provider contact runs on this PC with the persona's full tools, so it reads the repo, runs the command and edits the file.</li>
                 <li><strong>Humans and agents, one room.</strong> Phantom, Human and Provider contacts share the same sessions, so a group can hold a teammate, their phantom and their agent.</li>
@@ -95,22 +96,21 @@
                 <div class="platform-grid">
                     <div class="platform">
                         <p class="platform-head"><span class="platform-badge">Linux</span></p>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/PhantomChat-1.1.109.AppImage">AppImage <span class="arch">x64</span></a>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/phantomchat_1.1.109_amd64.deb">.deb <span class="arch">x64</span></a>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/phantomchat_1.1.109_x86_64.rpm">.rpm <span class="arch">x64</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-linux-x64.AppImage">AppImage <span class="arch">x64</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-linux-x64.deb">.deb <span class="arch">x64</span></a>
                     </div>
                     <div class="platform">
                         <p class="platform-head"><span class="platform-badge">macOS</span></p>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/PhantomChat-1.1.109-arm64.dmg">Disk image <span class="arch">Apple Silicon</span></a>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/PhantomChat-1.1.109-x64.dmg">Disk image <span class="arch">Intel</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-macos-arm64.dmg">Disk image <span class="arch">Apple Silicon</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-macos-x64.dmg">Disk image <span class="arch">Intel</span></a>
                     </div>
                     <div class="platform">
                         <p class="platform-head"><span class="platform-badge">Windows</span></p>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/PhantomChat-1.1.109-windows-x64.exe">Installer <span class="arch">x64</span></a>
-                        <a class="btn" href="https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v1.1.109/PhantomChat-1.1.109-windows-arm64.exe">Installer <span class="arch">ARM64</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-windows-x64.exe">Installer <span class="arch">x64</span></a>
+                        <a class="btn" href="https://github.com/phantomyard/phantombot/releases/download/v1.1.566/phantomyard-v1.1.566-windows-arm64.exe">Installer <span class="arch">ARM64</span></a>
                     </div>
                 </div>
-                <p class="cta-note">Desktop v<span data-pc-version>1.1.109</span>. <a href="https://github.com/phantomyard/phantomchat/releases">All releases and checksums</a> &#183; <strong>Early alpha</strong>, expect rough edges.</p>
+                <p class="cta-note">Desktop v<span data-desktop-version>1.1.566</span>. <a href="https://github.com/phantomyard/phantombot/releases/latest">All releases and checksums</a> &#183; <strong>Early alpha</strong>, expect rough edges.</p>
             </div>
         </section>
 
@@ -193,7 +193,7 @@
                 <img src="assets/img/phantombot.png" alt="Phantombot doctor: runtime health check across core, channels and integrations">
                 <figcaption class="shot-placeholder">Phantombot screenshot</figcaption>
             </figure>
-            <p class="lede">Armors your harness, learns your world, zero context tax. A security perimeter and a memory in front of Claude Code, Codex or Pi, with your keys on your hardware.</p>
+            <p class="lede">Armors your harness, learns your world, zero context tax. A security perimeter and a memory in front of the built-in native harness, Claude Code, Codex or Pi, with your keys on your hardware. Rebuilt in Rust as a single program, no Node.js needed.</p>
             
             <ul class="hero-points">
                 <li><strong>Yours end to end.</strong> Runs on your machine, with your provider keys, no telemetry leaving the box.</li>
@@ -268,7 +268,7 @@
             <div class="footer-cols">
                 <div class="footer-col">
                     <p class="footer-head">Products</p>
-                    <a href="https://chat.phantomyard.ai">Phantomyard Desktop</a>
+                    <a href="#desktop">Phantomyard Desktop</a>
                     <a href="https://phantomops.app">PhantomOps</a>
                     <a href="https://phantombot.bot">Phantombot</a>
                 </div>
@@ -314,14 +314,14 @@
         // the markup are a working fallback; if the API call fails or is rate
         // limited, the page keeps serving them rather than breaking.
         (function () {
-            var REPO = 'phantomyard/phantomchat';
-            var TAG_PREFIX = 'phantomchat-v';
-            var CACHE_KEY = 'pc-latest-version';
+            var REPO = 'phantomyard/phantombot';
+            var TAG_PREFIX = 'v';
+            var CACHE_KEY = 'desktop-latest-version';
             var CACHE_MS = 60 * 60 * 1000;
 
             function apply(version) {
                 if (!version) return;
-                var from = document.querySelector('[data-pc-version]');
+                var from = document.querySelector('[data-desktop-version]');
                 if (from) {
                     var previous = from.textContent.trim();
                     if (previous !== version) {
@@ -358,7 +358,7 @@
                 var tag = release.tag_name || '';
                 if (tag.indexOf(TAG_PREFIX) !== 0) return;
                 var version = tag.slice(TAG_PREFIX.length);
-                if (!/^[0-9]+\.[0-9]+\.[0-9]+/.test(version)) return;
+                if (!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(version)) return;
                 apply(version);
                 try {
                     sessionStorage.setItem(CACHE_KEY, JSON.stringify({ v: version, t: Date.now() }));
@@ -374,12 +374,14 @@
 
             var labelNode = cta.querySelector('[data-install-label]');
             var PWA = 'https://chat.phantomyard.ai';
-            var BASE = 'https://github.com/phantomyard/phantomchat/releases/download/phantomchat-v';
-            var versionNode = document.querySelector('[data-pc-version]');
-            var version = (versionNode && versionNode.textContent.trim()) || '1.1.109';
+            var BASE = 'https://github.com/phantomyard/phantombot/releases/download/v';
+            var versionNode = document.querySelector('[data-desktop-version]');
 
-            function asset(file) {
-                return BASE + version + '/' + file.split('VER').join(version);
+            // Read the version on every call: the lookup above may finish before
+            // or after the CPU architecture is known.
+            function asset(platform) {
+                var version = (versionNode && versionNode.textContent.trim()) || '1.1.566';
+                return BASE + version + '/phantomyard-v' + version + '-' + platform;
             }
 
             function detect(ua) {
@@ -399,21 +401,22 @@
             }
 
             // Chrome can report the real CPU architecture; Safari and Firefox cannot.
-            // The defaults below are the common case for each platform.
+            // The defaults below are the common case for each platform. There is no
+            // desktop build for Linux on ARM, so that falls through to the PWA.
             function apply(os, arch) {
                 var href = PWA;
                 var text = 'Install Now';
                 var spoken = 'Install Phantomyard Desktop in this browser';
-                if (os === 'linux') {
-                    href = asset('PhantomChat-VER.AppImage');
+                if (os === 'linux' && arch !== 'arm') {
+                    href = asset('linux-x64.AppImage');
                     text = 'Download Linux';
                     spoken = 'Download Phantomyard Desktop for Linux as an AppImage';
                 } else if (os === 'mac') {
-                    href = asset(arch === 'x86' ? 'PhantomChat-VER-x64.dmg' : 'PhantomChat-VER-arm64.dmg');
+                    href = asset(arch === 'x86' ? 'macos-x64.dmg' : 'macos-arm64.dmg');
                     text = 'Download macOS';
                     spoken = 'Download Phantomyard Desktop for macOS';
                 } else if (os === 'windows') {
-                    href = asset(arch === 'arm' ? 'PhantomChat-VER-windows-arm64.exe' : 'PhantomChat-VER-windows-x64.exe');
+                    href = asset(arch === 'arm' ? 'windows-arm64.exe' : 'windows-x64.exe');
                     text = 'Download Windows';
                     spoken = 'Download Phantomyard Desktop for Windows';
                 }
